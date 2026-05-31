@@ -3,72 +3,232 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Matriz de Aprovação de Solicitação de Compra | Sienge</title>
+  <title>Matriz de Aprovações | Compras, Serviços, Contratos e Medições</title>
   <style>
-    :root{--black:#0b0b0d;--red:#c1121f;--red-dark:#8f0d17;--white:#fff;--gray:#f4f4f5;--muted:#737373;--border:#e5e5e5;--soft-red:#fff1f2;--shadow:0 14px 35px rgba(0,0,0,.08)}
-    *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:Arial,Helvetica,sans-serif;background:linear-gradient(135deg,#fff 0%,#f3f3f3 100%);color:var(--black)}
-    header{background:radial-gradient(circle at top right,rgba(193,18,31,.28),transparent 35%),linear-gradient(135deg,var(--black),#1f1f22);color:#fff;padding:46px 7%;border-bottom:6px solid var(--red)}
-    .badge{display:inline-block;background:var(--red);padding:8px 14px;border-radius:30px;font-size:12px;font-weight:bold;margin-bottom:18px;letter-spacing:.8px;text-transform:uppercase}header h1{font-size:clamp(30px,5vw,56px);line-height:1.05;max-width:1100px;margin-bottom:16px}header p{max-width:980px;font-size:17px;color:#d4d4d4;line-height:1.6}main{padding:40px 7%}
-    .summary{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:40px}.kpi{background:#fff;border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:var(--shadow)}.kpi span{display:block;color:var(--muted);font-size:13px;margin-bottom:8px}.kpi strong{font-size:24px;color:var(--red)}
-    .section-title{margin-bottom:22px}.section-title h2{font-size:30px;margin-bottom:8px}.section-title p{color:var(--muted);font-size:15px;max-width:950px;line-height:1.6}.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-bottom:45px}
-    .step-card{background:#fff;border-radius:22px;padding:28px;border:1px solid var(--border);box-shadow:var(--shadow);position:relative;overflow:hidden;cursor:pointer;transition:.3s}.step-card:hover{transform:translateY(-6px);border-color:var(--red)}.step-card:before{content:"";position:absolute;top:0;left:0;height:6px;width:100%;background:var(--red)}.step-number{width:46px;height:46px;border-radius:50%;background:var(--black);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;margin-bottom:18px}.step-card h3{font-size:22px;margin-bottom:12px}.step-card p{color:var(--muted);line-height:1.6;font-size:15px}.value{margin-top:18px;padding:12px 14px;border-radius:12px;background:var(--soft-red);color:var(--red-dark);font-weight:bold;font-size:14px}
-    .content-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;margin-bottom:45px}.panel{background:#fff;border-radius:22px;padding:28px;border:1px solid var(--border);box-shadow:var(--shadow);margin-bottom:32px}.panel h2{font-size:26px;margin-bottom:16px}.panel p{color:var(--muted);line-height:1.7;margin-bottom:14px}.list{margin-top:18px;display:grid;gap:12px}.list-item{padding:14px;border-left:5px solid var(--red);background:var(--gray);border-radius:10px;font-size:15px;line-height:1.5}.note-box{background:var(--black);color:#fff;border-radius:20px;padding:24px;border-left:6px solid var(--red);margin-bottom:34px}.note-box h2{margin-bottom:10px;font-size:24px}.note-box p{color:#e5e5e5;line-height:1.7}
-    .filter-bar{display:grid;grid-template-columns:1.4fr 1fr auto;gap:14px;align-items:end;margin:22px 0 20px;padding:18px;border-radius:18px;background:#fafafa;border:1px solid var(--border)}.field label{display:block;font-size:12px;font-weight:bold;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:7px}.field input,.field select{width:100%;height:46px;border:1px solid var(--border);border-radius:12px;padding:0 14px;background:#fff;outline:none;font-size:14px;color:var(--black)}.field input:focus,.field select:focus{border-color:var(--red);box-shadow:0 0 0 4px rgba(193,18,31,.10)}.btn{height:46px;border:0;border-radius:12px;padding:0 18px;background:var(--black);color:#fff;font-weight:bold;cursor:pointer;transition:.25s;white-space:nowrap}.btn:hover{background:var(--red);transform:translateY(-2px)}.result-info{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;color:var(--muted);font-size:14px;flex-wrap:wrap}.active-filter{color:var(--red);font-weight:bold}
-    .table-wrap{width:100%;overflow-x:auto;border-radius:16px;border:1px solid var(--border)}.approval-table{width:100%;min-width:1100px;border-collapse:collapse;background:#fff}.approval-table th{background:var(--black);color:#fff;padding:16px;text-align:left;font-size:14px;white-space:nowrap;position:sticky;top:0;z-index:2}.approval-table td{padding:15px;border-bottom:1px solid var(--border);font-size:14px;vertical-align:top;line-height:1.5}.approval-table tr:hover td{background:#fff5f5}.tag{display:inline-block;background:var(--red);color:#fff;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:bold;white-space:nowrap}.name-pill{display:inline-flex;align-items:center;gap:7px;background:#f5f5f5;border:1px solid var(--border);padding:6px 10px;border-radius:999px;font-weight:bold;white-space:nowrap}.name-pill.red{color:var(--red-dark);background:var(--soft-red);border-color:#ffd3d8}
-    .timeline{margin-top:20px;border-left:4px solid var(--red);padding-left:20px}.timeline-item{margin-bottom:22px;position:relative}.timeline-item:before{content:"";position:absolute;left:-31px;top:4px;width:16px;height:16px;background:var(--red);border-radius:50%;border:4px solid #fff}.timeline-item h4{font-size:17px;margin-bottom:6px}.timeline-item p{font-size:14px;color:var(--muted)}footer{background:var(--black);color:#fff;padding:24px 7%;text-align:center;font-size:14px;border-top:5px solid var(--red)}
-    .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);align-items:center;justify-content:center;padding:20px;z-index:1000}.modal.active{display:flex}.modal-content{background:#fff;max-width:620px;border-radius:22px;padding:30px;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.4)}.modal-content h3{font-size:26px;margin-bottom:12px;color:var(--red)}.modal-content p{color:var(--muted);line-height:1.7;margin-bottom:10px}.close{position:absolute;top:18px;right:20px;font-size:28px;cursor:pointer;color:var(--black)}
-    @media(max-width:950px){.summary,.flow,.content-grid,.filter-bar{grid-template-columns:1fr}header{padding:36px 5%}main{padding:30px 5%}}
+    :root{
+      --bg:#f4f6f8;--card:#ffffff;--dark:#0f172a;--dark2:#1e293b;--red:#b91c1c;--red2:#dc2626;--muted:#64748b;--line:#e2e8f0;--soft:#f8fafc;--softRed:#fff1f2;--blue:#1d4ed8;--softBlue:#eff6ff;--green:#047857;--softGreen:#ecfdf5;--amber:#b45309;--softAmber:#fffbeb;--shadow:0 18px 45px rgba(15,23,42,.10)
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:Arial,Helvetica,sans-serif;background:linear-gradient(135deg,#f8fafc,#eef2f7);color:var(--dark)}
+    header{padding:48px 7%;color:#fff;background:radial-gradient(circle at 90% 0%,rgba(220,38,38,.35),transparent 34%),linear-gradient(135deg,#05070d,#1e293b);border-bottom:6px solid var(--red2)}
+    .badge{display:inline-block;background:var(--red2);padding:8px 14px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;margin-bottom:16px}
+    h1{font-size:clamp(30px,4.5vw,56px);line-height:1.05;max-width:1180px;margin-bottom:16px}
+    header p{max-width:1080px;color:#d1d5db;font-size:17px;line-height:1.65}
+    main{padding:38px 7% 58px}
+    .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:28px}
+    .kpi{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+    .kpi small{color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.6px}
+    .kpi strong{display:block;margin-top:8px;color:var(--red);font-size:25px}
+    .section{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:var(--shadow);margin-bottom:28px}
+    .section-title{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;margin-bottom:20px}
+    .section-title h2{font-size:27px;margin-bottom:8px}.section-title p{color:var(--muted);line-height:1.6;max-width:980px}
+    .pill{display:inline-flex;align-items:center;gap:8px;background:var(--softRed);color:var(--red);border:1px solid #fecdd3;border-radius:999px;padding:9px 12px;font-size:12px;font-weight:800;white-space:nowrap}
+    .tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:24px}
+    .tab-btn{border:1px solid var(--line);background:#fff;border-radius:18px;padding:17px 14px;cursor:pointer;text-align:left;box-shadow:0 10px 24px rgba(15,23,42,.07);transition:.25s;min-height:100px}
+    .tab-btn:hover{transform:translateY(-3px);border-color:var(--red2)}.tab-btn.active{background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;border-color:var(--red2)}
+    .tab-btn strong{display:block;font-size:16px;margin-bottom:7px}.tab-btn span{display:block;font-size:12px;line-height:1.35;color:var(--muted);font-weight:700}.tab-btn.active span{color:#ffe4e6}
+    .process-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:22px}.explain{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:22px}.explain h3{font-size:22px;margin-bottom:12px}.explain p{color:var(--muted);line-height:1.65;margin-bottom:12px}.rule{padding:14px;border-radius:14px;border-left:5px solid var(--red2);background:#fff;margin-top:12px;line-height:1.55}.flow{display:grid;gap:12px}.step{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}.num{width:48px;height:48px;border-radius:50%;background:var(--dark);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900}.step h4{margin-bottom:5px}.step p{color:var(--muted);line-height:1.5}.final{background:var(--softGreen);border-color:#bbf7d0}.final .num{background:var(--green)}
+    .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:18px;margin-top:16px}.matrix{width:100%;min-width:920px;border-collapse:collapse;background:#fff}.matrix th{background:var(--dark);color:#fff;padding:15px;text-align:left;font-size:13px;white-space:nowrap}.matrix td{padding:15px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:top;line-height:1.45}.matrix tr:hover td{background:#fff7f7}.tag{display:inline-block;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:900}.tag.red{background:var(--softRed);color:var(--red);border:1px solid #fecdd3}.tag.blue{background:var(--softBlue);color:var(--blue);border:1px solid #bfdbfe}.tag.green{background:var(--softGreen);color:var(--green);border:1px solid #bbf7d0}.tag.amber{background:var(--softAmber);color:var(--amber);border:1px solid #fde68a}.person{display:inline-block;background:#f3f4f6;border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-weight:900;margin:2px 3px 2px 0;white-space:nowrap}.person.main{background:var(--softRed);border-color:#fecdd3;color:var(--red)}
+    .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.dept-card{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}.dept-head{padding:20px;background:linear-gradient(135deg,#111827,#273244);color:#fff;border-bottom:5px solid var(--red2)}.dept-head h3{font-size:22px;margin-bottom:6px}.dept-head p{color:#d1d5db;font-size:14px}.dept-body{padding:20px}.mini-table{width:100%;border-collapse:collapse}.mini-table th,.mini-table td{padding:12px;border-bottom:1px solid var(--line);font-size:14px;text-align:left}.mini-table th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.5px}.note{margin-top:16px;background:var(--softBlue);border:1px solid #bfdbfe;color:#1e3a8a;border-radius:16px;padding:15px;line-height:1.55;font-size:14px}
+    .summary-box{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.info{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:18px}.info h3{font-size:17px;margin-bottom:8px}.info p{color:var(--muted);line-height:1.55;font-size:14px}
+    footer{background:#05070d;color:#fff;text-align:center;padding:24px 7%;border-top:5px solid var(--red2);font-size:14px}
+    @media(max-width:1050px){.kpis,.tabs,.cards,.summary-box,.process-grid{grid-template-columns:1fr}header,main{padding-left:5%;padding-right:5%}.section-title{display:block}.pill{margin-top:12px}.tab-btn{min-height:auto}}
   </style>
 </head>
 <body>
-<header><span class="badge">Governança de Compras | Sienge</span><h1>Matriz de Aprovação de Solicitação de Compra</h1><p>Página executiva para consulta dos responsáveis por aprovação, organizada por departamento, diretoria e 3 alçadas de validação no processo de Solicitação de Compra.</p></header>
+<header>
+  <span class="badge">Governança Sienge | Compras, Serviços, Contratos e Medições</span>
+  <h1>Matriz de Aprovação por Departamento</h1>
+  <p>Página executiva para consulta das alçadas dos departamentos Construção e Infraestrutura, separando corretamente Solicitação de Compra, Pedido de Compra, Serviços, Contratos e Medições.</p>
+</header>
 <main>
-  <section class="summary"><div class="kpi"><span>Total de Departamentos</span><strong id="kpiTotal">0</strong></div><div class="kpi"><span>Modelo</span><strong>3 Alçadas</strong></div><div class="kpi"><span>Sistema</span><strong>Sienge</strong></div><div class="kpi"><span>Status</span><strong>Ativo</strong></div></section>
-  <section class="section-title"><h2>Fluxo de Aprovação Proposto</h2><p>A solicitação de compra deve passar por três níveis de validação antes de se tornar um pedido: validação inicial da necessidade, aprovação gerencial e aprovação estratégica final.</p></section>
-  <section class="flow"><div class="step-card" onclick="openModal(1)"><div class="step-number">1</div><h3>1ª Alçada</h3><p>Responsável inicial pela validação da solicitação no departamento.</p><div class="value">Foco: necessidade operacional</div></div><div class="step-card" onclick="openModal(2)"><div class="step-number">2</div><h3>2ª Alçada</h3><p>Responsável por validar prioridade, orçamento e aderência ao centro de custo.</p><div class="value">Foco: orçamento e prioridade</div></div><div class="step-card" onclick="openModal(3)"><div class="step-number">3</div><h3>3ª Alçada</h3><p>Responsável pela decisão final e governança da aprovação.</p><div class="value">Foco: governança e decisão final</div></div></section>
-  <section class="content-grid"><div class="panel"><h2>Por que definir 3 alçadas no Sienge?</h2><p>A definição de 3 alçadas cria uma camada de controle para impedir que uma compra avance sem validação. Isso reduz compras indevidas, melhora a rastreabilidade e garante que cada área aprove conforme sua responsabilidade técnica, orçamentária e executiva.</p><div class="list"><div class="list-item"><strong>1. Segurança operacional:</strong> valida se a compra é realmente necessária.</div><div class="list-item"><strong>2. Controle orçamentário:</strong> evita solicitações fora do orçamento.</div><div class="list-item"><strong>3. Governança:</strong> define quem aprova, em qual etapa e com qual responsabilidade.</div><div class="list-item"><strong>4. Rastreabilidade:</strong> mantém histórico de aprovação por departamento.</div></div></div><div class="panel"><h2>Lógica das Alçadas</h2><div class="timeline"><div class="timeline-item"><h4>1ª Alçada — Validação Inicial</h4><p>Confirma se o item solicitado faz sentido para a operação ou área demandante.</p></div><div class="timeline-item"><h4>2ª Alçada — Validação Gerencial</h4><p>Confirma prioridade, orçamento, impacto e necessidade de continuidade.</p></div><div class="timeline-item"><h4>3ª Alçada — Aprovação Final</h4><p>Representa a decisão final conforme governança, diretoria ou responsável estratégico.</p></div></div></div></section>
-  <section class="note-box"><h2>Consulta por Departamento</h2><p>Use o filtro abaixo para localizar rapidamente o departamento e visualizar quem são os responsáveis pela 1ª, 2ª e 3ª alçada de aprovação.</p></section>
-  <section class="panel"><h2>Matriz Completa — Departamentos e Responsáveis de Aprovação</h2><p>Nome da matriz: <strong>Matriz de Aprovação por Departamento — Solicitação de Compra</strong>.</p><div class="filter-bar"><div class="field"><label for="searchInput">Pesquisar</label><input type="text" id="searchInput" placeholder="Digite departamento, diretoria ou responsável..."></div><div class="field"><label for="departmentFilter">Filtrar por departamento</label><select id="departmentFilter"><option value="">Todos os departamentos</option></select></div><button class="btn" onclick="clearFilters()">Limpar filtros</button></div><div class="result-info"><div>Resultado: <span class="active-filter" id="resultCount">0</span> departamento(s) encontrado(s)</div><div>Filtro ativo: <span class="active-filter" id="activeFilter">Todos</span></div></div><div class="table-wrap"><table class="approval-table"><thead><tr><th>Cód.</th><th>Departamento</th><th>Diretoria</th><th>1ª Alçada</th><th>2ª Alçada</th><th>3ª Alçada</th><th>Status</th></tr></thead><tbody id="approvalTableBody"></tbody></table></div></section>
+  <section class="kpis">
+    <div class="kpi"><small>Departamentos</small><strong>2</strong></div>
+    <div class="kpi"><small>Solicitação de Compra</small><strong>3 Alçadas</strong></div>
+    <div class="kpi"><small>Pedido de Compra</small><strong>2 Alçadas</strong></div>
+    <div class="kpi"><small>Sistema</small><strong>Sienge</strong></div>
+  </section>
+
+  <section class="section">
+    <div class="section-title">
+      <div>
+        <h2>Planilha Geral de Aprovações</h2>
+        <p>Resumo por departamento, com a regra principal de cada processo.</p>
+      </div>
+      <span class="pill">Construção e Infraestrutura</span>
+    </div>
+    <div class="cards">
+      <article class="dept-card">
+        <div class="dept-head"><h3>Construção e Habitação</h3><p>Diretoria / Responsável: Rodolfo Goncalves</p></div>
+        <div class="dept-body">
+          <table class="mini-table">
+            <tr><th>Processo</th><th>Alçadas</th><th>Aprovadores</th></tr>
+            <tr><td>Solicitação de Compra</td><td><span class="tag red">3</span></td><td>Solicitante → Eudes → Rodolfo</td></tr>
+            <tr><td>Pedido de Compra</td><td><span class="tag blue">2</span></td><td>Eudes → Amanda</td></tr>
+            <tr><td>Solicitação de Serviço</td><td><span class="tag green">1</span></td><td>Mariano</td></tr>
+            <tr><td>Contrato</td><td><span class="tag amber">3</span></td><td>Mariano → Rodolfo → Amanda</td></tr>
+            <tr><td>Medição</td><td><span class="tag amber">3</span></td><td>Mariano → Rodolfo → Amanda</td></tr>
+          </table>
+          <div class="note">Em Solicitação de Compra, a validação começa pelo solicitante, passa por Eudes e finaliza com Rodolfo. Em Pedido de Compra, a validação técnica fica com Eudes e a aprovação final com Amanda.</div>
+        </div>
+      </article>
+
+      <article class="dept-card">
+        <div class="dept-head"><h3>Infraestrutura e Anexos</h3><p>Diretoria / Responsável: Rodolfo Goncalves</p></div>
+        <div class="dept-body">
+          <table class="mini-table">
+            <tr><th>Processo</th><th>Alçadas</th><th>Aprovadores</th></tr>
+            <tr><td>Solicitação de Compra</td><td><span class="tag red">3</span></td><td>Solicitante → Eudes → Rodolfo</td></tr>
+            <tr><td>Pedido de Compra</td><td><span class="tag blue">2</span></td><td>Eudes → Amanda</td></tr>
+            <tr><td>Solicitação de Serviço</td><td><span class="tag green">1</span></td><td>Mariano</td></tr>
+            <tr><td>Contrato</td><td><span class="tag amber">3</span></td><td>Mariano → Rodolfo → Amanda</td></tr>
+            <tr><td>Medição</td><td><span class="tag amber">3</span></td><td>Mariano → Rodolfo → Amanda</td></tr>
+          </table>
+          <div class="note">A regra é igual para Infraestrutura: compra com controle por alçada, serviço com aprovação única e contratos/medições com aprovação sequencial.</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title"><div><h2>Processos</h2><p>Clique em cada botão para visualizar a definição e a matriz correspondente.</p></div></div>
+    <div class="tabs">
+      <button class="tab-btn active" data-process="solicitacao"><strong>Solicitação de Compra</strong><span>3 alçadas: Solicitante, Eudes e Rodolfo</span></button>
+      <button class="tab-btn" data-process="pedido"><strong>Pedido de Compra</strong><span>2 alçadas: Eudes e Amanda</span></button>
+      <button class="tab-btn" data-process="servico"><strong>Solicitação de Serviço</strong><span>1 alçada: Mariano</span></button>
+      <button class="tab-btn" data-process="contrato"><strong>Aprovação de Contrato</strong><span>3 alçadas sequenciais</span></button>
+      <button class="tab-btn" data-process="medicao"><strong>Aprovação de Medição</strong><span>3 alçadas sequenciais</span></button>
+    </div>
+
+    <div id="processContent"></div>
+  </section>
+
+  <section class="section">
+    <div class="section-title">
+      <div><h2>Explicação da Regra de Aprovação</h2><p>Como interpretar as alçadas dentro do fluxo de aprovação.</p></div>
+    </div>
+    <div class="summary-box">
+      <div class="info"><h3>Solicitação de Compra</h3><p>Possui 3 alçadas. O solicitante registra/valida a necessidade, Eudes faz a validação técnica e Rodolfo realiza a aprovação final da solicitação.</p></div>
+      <div class="info"><h3>Pedido de Compra</h3><p>Possui 2 alçadas. Eudes realiza a validação técnica do pedido e Amanda faz a aprovação final para continuidade do processo de compra.</p></div>
+      <div class="info"><h3>Serviços, Contratos e Medições</h3><p>Serviços possuem apenas 1 alçada, aprovada por Mariano. Contratos e Medições possuem 3 alçadas sequenciais: Mariano, Rodolfo e Amanda.</p></div>
+    </div>
+  </section>
 </main>
-<footer>Modelo executivo para governança de aprovações no Sienge — Solicitação de Compra</footer>
-<div class="modal" id="modal"><div class="modal-content"><span class="close" onclick="closeModal()">&times;</span><h3 id="modalTitle"></h3><p id="modalText"></p></div></div>
+<footer>Matriz de Aprovações — Construção e Infraestrutura | Compras, Serviços, Contratos e Medições</footer>
+
 <script>
-const approvals=[
-{codigo:1,departamento:"CORP - ADMINISTRATIVO",diretoria:"Gabriel Menegatti",alcada1:"YASMIM",alcada2:"YASMIM",alcada3:"YASMIM"},
-{codigo:2,departamento:"CORP - PESSOAS E GESTÃO",diretoria:"Mariana Girio",alcada1:"TALITA",alcada2:"LUCAS",alcada3:"MARIANA"},
-{codigo:3,departamento:"CORP - PLANEJAMENTO",diretoria:"Wellen Cavalcante",alcada1:"SOLICITANTE",alcada2:"EUDES",alcada3:"WELLEN"},
-{codigo:4,departamento:"CORP - FINANCEIRO",diretoria:"Gabriel Menegatti",alcada1:"SOLICITANTE",alcada2:"ISMAEL",alcada3:"GUSTAVO"},
-{codigo:5,departamento:"CONSTRUÇÃO E HABITAÇÃO",diretoria:"Rodolfo Goncalves",alcada1:"SOLICITANTE",alcada2:"EUDES",alcada3:"RODOLFO"},
-{codigo:6,departamento:"INFRAESTRUTURA E ANEXOS",diretoria:"Rodolfo Goncalves",alcada1:"SOLICITANTE",alcada2:"EUDES",alcada3:"RODOLFO"},
-{codigo:7,departamento:"CORP - JURIDICO",diretoria:"Marcel Camargo",alcada1:"ADVOGADA",alcada2:"MARCEL",alcada3:"GUSTAVO"},
-{codigo:8,departamento:"CORP - SUPRIMENTOS",diretoria:"Gabriel Menegatti",alcada1:"AMANDA",alcada2:"GABRIEL",alcada3:"GUSTAVO"},
-{codigo:9,departamento:"CORP-MARKETING",diretoria:"João Colares",alcada1:"SOLICITANTE",alcada2:"ANA",alcada3:"JOÃO"},
-{codigo:10,departamento:"CORP - COMERCIAL",diretoria:"Gabriel Menegatti",alcada1:"ARIANE",alcada2:"GABRIELA",alcada3:"GUSTAVO"},
-{codigo:11,departamento:"CORP - ENGENHARIA DE CUSTO",diretoria:"Wellen Cavalcante",alcada1:"SOLICITANTE",alcada2:"EUDES",alcada3:"WELLEN"},
-{codigo:12,departamento:"CORP - QUALIDADE",diretoria:"Willian Rodrigues Lima",alcada1:"SOLICITANTE",alcada2:"WILLIAN",alcada3:"GUSTAVO"},
-{codigo:13,departamento:"CORP - ENGENHARIA DE PRODUÇÃO",diretoria:"Rodolfo Goncalves",alcada1:"KLEBER",alcada2:"RODOLFO",alcada3:"GUSTAVO"},
-{codigo:14,departamento:"SEGURANÇA",diretoria:"Willian Rodrigues Lima",alcada1:"SOLICITANTE",alcada2:"EUDES",alcada3:"WILLIAN"},
-{codigo:15,departamento:"CORP - PROJETOS E SOLUÇÕES ENGENHARIA",diretoria:"Wellen Cavalcante",alcada1:"SOLICITANTE",alcada2:"ANDERSON",alcada3:"WELLEN"},
-{codigo:18,departamento:"CORP - ALMOXARIFADO",diretoria:"João Rodrigues",alcada1:"SOLICITANTE",alcada2:"JULIA",alcada3:"JOÃO"},
-{codigo:19,departamento:"ADM DE VENDAS",diretoria:"João Colares",alcada1:"ARIANE",alcada2:"GABRIELA",alcada3:"GUSTAVO"},
-{codigo:20,departamento:"CORP -INCORPORAÇÃO",diretoria:"Marcel Camargo",alcada1:"DANIELA",alcada2:"GUSTAVO",alcada3:"MARCEL"},
-{codigo:21,departamento:"CONTABILIDADE",diretoria:"Gabriel Menegatti",alcada1:"TAISSA",alcada2:"GABRIEL",alcada3:"GUSTAVO"},
-{codigo:23,departamento:"CORP - TECNOLOGIA E SISTEMA",diretoria:"Gabriel Menegatti",alcada1:"JOÃO",alcada2:"BRUNO",alcada3:"GUSTAVO"},
-{codigo:24,departamento:"GERENTE PROJETOS",diretoria:"Daniel Trad",alcada1:"CINTHIA",alcada2:"DANIEL",alcada3:"GUSTAVO"},
-{codigo:25,departamento:"CORP - NOVOS NEGÓCIOS",diretoria:"Marcel Camargo",alcada1:"DANIELA",alcada2:"GUSTAVO",alcada3:"MARCEL"},
-{codigo:27,departamento:"ORÇAMENTO",diretoria:"Marcel Camargo",alcada1:"LUIS",alcada2:"GUSTAVO",alcada3:"MARCEL"},
-{codigo:28,departamento:"CORP - PRODUTOS",diretoria:"Marcel Camargo",alcada1:"SOLICITANTE",alcada2:"GUSTAVO",alcada3:"MARCEL"},
-{codigo:29,departamento:"ASSISTÊNCIA TÉCNICA",diretoria:"Willian Rodrigues Lima",alcada1:"SOLICITANTE",alcada2:"EUDES",alcada3:"WILLIAN"},
-{codigo:30,departamento:"FACILITIES",diretoria:"Antoniel Costa",alcada1:"SOLICITANTE",alcada2:"ANTONIEL",alcada3:"GUSTAVO"}
-];
-const modalData={1:{title:"1ª Alçada — Validação Inicial",text:"Responsável pela primeira análise da solicitação. Essa etapa valida se a necessidade existe, se o item faz sentido para o departamento e se pode seguir para avaliação gerencial."},2:{title:"2ª Alçada — Validação Gerencial",text:"Responsável por avaliar prioridade, orçamento, centro de custo e aderência ao planejamento. Essa etapa reduz risco de compras indevidas ou fora da estratégia da área."},3:{title:"3ª Alçada — Aprovação Final",text:"Responsável pela aprovação final da solicitação. Essa alçada garante governança, rastreabilidade e decisão estratégica antes da sequência do processo de compra."}};
-function normalizeText(value){return String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()}
-function buildDepartmentFilter(){const select=document.getElementById("departmentFilter");approvals.forEach(item=>{const option=document.createElement("option");option.value=item.departamento;option.textContent=item.departamento;select.appendChild(option)})}
-function renderTable(){const tbody=document.getElementById("approvalTableBody"),search=normalizeText(document.getElementById("searchInput").value),selectedDepartment=document.getElementById("departmentFilter").value;const filtered=approvals.filter(item=>{const fullText=normalizeText(item.codigo+" "+item.departamento+" "+item.diretoria+" "+item.alcada1+" "+item.alcada2+" "+item.alcada3);return(!search||fullText.includes(search))&&(!selectedDepartment||item.departamento===selectedDepartment)});tbody.innerHTML="";filtered.forEach(item=>{const row=document.createElement("tr");row.innerHTML=`<td><strong>${item.codigo}</strong></td><td><strong>${item.departamento}</strong></td><td>${item.diretoria}</td><td><span class="name-pill">${item.alcada1}</span></td><td><span class="name-pill red">${item.alcada2}</span></td><td><span class="name-pill red">${item.alcada3}</span></td><td><span class="tag">Ativo</span></td>`;tbody.appendChild(row)});document.getElementById("kpiTotal").textContent=approvals.length;document.getElementById("resultCount").textContent=filtered.length;document.getElementById("activeFilter").textContent=selectedDepartment||"Todos"}
-function clearFilters(){document.getElementById("searchInput").value="";document.getElementById("departmentFilter").value="";renderTable()}
-function openModal(step){document.getElementById("modalTitle").innerText=modalData[step].title;document.getElementById("modalText").innerText=modalData[step].text;document.getElementById("modal").classList.add("active")}
-function closeModal(){document.getElementById("modal").classList.remove("active")}
-document.getElementById("searchInput").addEventListener("input",renderTable);document.getElementById("departmentFilter").addEventListener("change",renderTable);window.addEventListener("click",e=>{const modal=document.getElementById("modal");if(e.target===modal)closeModal()});buildDepartmentFilter();renderTable();
+const data = {
+  solicitacao: {
+    title: 'Solicitação de Compra',
+    subtitle: 'Processo com 3 alçadas: Solicitante, Eudes e Rodolfo.',
+    explanation: 'A Solicitação de Compra é a etapa inicial. Ela formaliza a necessidade de compra antes da geração do pedido. Para Construção e Infraestrutura, o fluxo possui 3 alçadas: o solicitante registra/valida a necessidade, Eudes realiza a validação técnica e Rodolfo faz a aprovação final.',
+    steps: [
+      ['1ª Alçada', 'Solicitante', 'Registra e valida a necessidade operacional da compra.'],
+      ['2ª Alçada', 'Eudes', 'Realiza a validação técnica da solicitação.'],
+      ['3ª Alçada', 'Rodolfo', 'Faz a aprovação final da Solicitação de Compra.']
+    ],
+    headers: ['Cód.', 'Departamento', 'Diretoria', '1ª Alçada', '2ª Alçada', '3ª Alçada', 'Explicação'],
+    rows: [
+      ['5','CONSTRUÇÃO E HABITAÇÃO','Rodolfo Goncalves','SOLICITANTE','EUDES','RODOLFO','Solicitante valida a necessidade, Eudes valida tecnicamente e Rodolfo aprova a solicitação.'],
+      ['6','INFRAESTRUTURA E ANEXOS','Rodolfo Goncalves','SOLICITANTE','EUDES','RODOLFO','Solicitante valida a necessidade, Eudes valida tecnicamente e Rodolfo aprova a solicitação.']
+    ]
+  },
+  pedido: {
+    title: 'Pedido de Compra',
+    subtitle: 'Processo com 2 alçadas: Eudes e Amanda.',
+    explanation: 'O Pedido de Compra é a etapa posterior à solicitação. Nesta fase, o processo deixa de ser apenas uma necessidade e passa a ser uma formalização de compra. Para Construção e Infraestrutura, o pedido possui 2 alçadas: Eudes valida tecnicamente e Amanda faz a aprovação final.',
+    steps: [
+      ['1ª Alçada', 'Eudes', 'Validação técnica do Pedido de Compra.'],
+      ['2ª Alçada', 'Amanda', 'Aprovação final do Pedido de Compra.']
+    ],
+    headers: ['Cód.', 'Departamento', 'Responsável', '1ª Alçada', '2ª Alçada', 'Explicação'],
+    rows: [
+      ['5','CONSTRUÇÃO E HABITAÇÃO','Rodolfo Goncalves','EUDES','AMANDA','Validação técnica por Eudes e aprovação final por Amanda.'],
+      ['6','INFRAESTRUTURA E ANEXOS','Rodolfo Goncalves','EUDES','AMANDA','Validação técnica por Eudes e aprovação final por Amanda.']
+    ]
+  },
+  servico: {
+    title: 'Solicitação de Serviço',
+    subtitle: 'Processo com 1 alçada: Mariano.',
+    explanation: 'A Solicitação de Serviço possui apenas uma alçada. Nesse fluxo, Mariano pode aprovar o serviço diretamente, sem necessidade de aprovação sequencial por outro usuário.',
+    steps: [['1ª Alçada', 'Mariano', 'Aprovação única da Solicitação de Serviço.']],
+    headers: ['Departamento', 'Alçadas', 'Aprovador', 'Explicação'],
+    rows: [
+      ['CONSTRUÇÃO E HABITAÇÃO','1 Alçada','MARIANO','Mariano aprova isoladamente o serviço.'],
+      ['INFRAESTRUTURA E ANEXOS','1 Alçada','MARIANO','Mariano aprova isoladamente o serviço.']
+    ]
+  },
+  contrato: {
+    title: 'Aprovação de Contrato',
+    subtitle: 'Processo com 3 alçadas sequenciais: Mariano, Rodolfo e Amanda.',
+    explanation: 'A Aprovação de Contrato possui 3 alçadas e funciona de forma sequencial. Primeiro Mariano aprova, depois Rodolfo aprova e, por fim, Amanda realiza a aprovação final.',
+    steps: [
+      ['1ª Alçada', 'Mariano', 'Primeira aprovação do contrato.'],
+      ['2ª Alçada', 'Rodolfo', 'Segunda aprovação após liberação de Mariano.'],
+      ['3ª Alçada', 'Amanda', 'Aprovação final do contrato.']
+    ],
+    headers: ['Departamento', '1ª Alçada', '2ª Alçada', '3ª Alçada', 'Explicação'],
+    rows: [
+      ['CONSTRUÇÃO E HABITAÇÃO','MARIANO','RODOLFO','AMANDA','Aprovação sequencial: Mariano → Rodolfo → Amanda.'],
+      ['INFRAESTRUTURA E ANEXOS','MARIANO','RODOLFO','AMANDA','Aprovação sequencial: Mariano → Rodolfo → Amanda.']
+    ]
+  },
+  medicao: {
+    title: 'Aprovação de Medição',
+    subtitle: 'Processo com 3 alçadas sequenciais: Mariano, Rodolfo e Amanda.',
+    explanation: 'A Aprovação de Medição segue a mesma lógica de contratos. A aprovação é sequencial: Mariano aprova primeiro, Rodolfo aprova em seguida e Amanda finaliza o processo.',
+    steps: [
+      ['1ª Alçada', 'Mariano', 'Primeira aprovação da medição.'],
+      ['2ª Alçada', 'Rodolfo', 'Segunda aprovação após liberação de Mariano.'],
+      ['3ª Alçada', 'Amanda', 'Aprovação final da medição.']
+    ],
+    headers: ['Departamento', '1ª Alçada', '2ª Alçada', '3ª Alçada', 'Explicação'],
+    rows: [
+      ['CONSTRUÇÃO E HABITAÇÃO','MARIANO','RODOLFO','AMANDA','Aprovação sequencial: Mariano → Rodolfo → Amanda.'],
+      ['INFRAESTRUTURA E ANEXOS','MARIANO','RODOLFO','AMANDA','Aprovação sequencial: Mariano → Rodolfo → Amanda.']
+    ]
+  }
+};
+function badgeClass(value){
+  const v = String(value).toUpperCase();
+  if(v.includes('AMANDA') || v.includes('RODOLFO')) return 'person main';
+  return 'person';
+}
+function renderProcess(key){
+  const item = data[key];
+  const steps = item.steps.map((s,i)=>`<div class="step ${i === item.steps.length - 1 ? 'final':''}"><div class="num">${i+1}</div><div><h4>${s[0]} — ${s[1]}</h4><p>${s[2]}</p></div></div>`).join('');
+  const thead = item.headers.map(h=>`<th>${h}</th>`).join('');
+  const rows = item.rows.map(row=>`<tr>${row.map(cell=>{
+    const upper = String(cell).toUpperCase();
+    const isPerson = ['SOLICITANTE','EUDES','RODOLFO','AMANDA','MARIANO'].includes(upper);
+    return `<td>${isPerson ? `<span class="${badgeClass(cell)}">${cell}</span>` : cell}</td>`;
+  }).join('')}</tr>`).join('');
+  document.getElementById('processContent').innerHTML = `
+    <div class="process-grid">
+      <div class="explain">
+        <h3>${item.title}</h3>
+        <p><strong>${item.subtitle}</strong></p>
+        <p>${item.explanation}</p>
+        <div class="rule"><strong>Regra:</strong> ${item.subtitle}</div>
+      </div>
+      <div class="flow">${steps}</div>
+    </div>
+    <div class="table-wrap">
+      <table class="matrix">
+        <thead><tr>${thead}</tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>`;
+}
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    renderProcess(btn.dataset.process);
+  });
+});
+renderProcess('solicitacao');
 </script>
 </body>
 </html>
